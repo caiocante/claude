@@ -1,0 +1,84 @@
+# Créditos e licenças (personagens, armas e efeitos)
+- **Esqueleto humano, malha-base das mãos e 52 animações**: Mesh2Motion (github.com/Mesh2Motion/mesh2motion-app), Scott Petrovic e colaboradores. Artes sob **CC0 1.0**. Nenhuma "variation" foi usada. 
+- **Corpos, roupas, armas, texturas, ícones e folha de efeitos**: feitos para este jogo, por código (Blender 5.0.1 como módulo Python, numpy, scikit-image, Pillow), em `fontes/personagens/`. Desenhos originais.
+- **Ferramentas** (não vão no jogo): Blender (GPL), scikit-image (BSD), numpy (BSD), Pillow (HPND).
+- Fontes de letra: ver `arte/interface/letras/LICENCA-*.txt` (OFL).
+# Créditos de som
+
+A trilha (partituras em `fontes/som/pecas.py`) e os efeitos (`fontes/som/efeitos.py`) são originais, escritos para este jogo e gerados por código a partir das amostras abaixo e de síntese própria (coro por formantes, solista, sinos modais, reverberação). O jogo leva só o áudio pronto, não as amostras.
+
+| Fonte | O que foi usado | Licença (arquivo lido) | Endereço |
+|---|---|---|---|
+| VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), versão 44030090 | violinos, violas, violoncelos, contrabaixo, violino solo, harpa, trompa, trombone, tuba, fagote, clarinete, oboé, flauta, gongos, tambores | CC0 1.0 (`LICENSE`) | https://github.com/sgossner/VSCO-2-CE |
+| Versilian Community Sample Library, versão c1ea7bcc | órgão de tubos, cravos, sinos tubulares, sinetas, tímpanos, bumbos, tons, caixa, bigorna, tambor de freio, pratos, claves, blocos, catraca, taças, vibrafone com arco, didgeridoo, glockenspiel | CC0 1.0 (`LICENSE`) | https://github.com/sgossner/VCSL |
+| MuseScore_General / MS Basic (S. Christian Collins, 2018-19), derivado de FluidR3 (Frank Wen, 2000-02) e FluidR3Mono (Michael Cowgill, 2014-17) | vozes "aah" e "ooh", misturadas ao coro sintetizado | MIT (`MS Basic_License.md`) | https://github.com/musescore/MuseScore/tree/master/share/sound |
+| Kenney, Impact Sounds (cópia de Boyquotes) | pancadas, passos, metal, madeira e vidro nos efeitos | CC0 1.0 (`LICENSE`) | https://github.com/Boyquotes/kenney-impact-sounds-for-godot |
+| Kenney, Interface Sounds (cópia de Calinou) | dois toques curtos dentro de "cura" e "item" | CC0 1.0 (`LICENSE.txt`) | https://github.com/Calinou/kenney-interface-sounds |
+
+Aviso exigido pela licença MIT do soundfont: Copyright (c) 2000-2002, 2008 Frank Wen; 2014-2017 Michael Cowgill; 2018-2019 S. Christian Collins; Temple Blocks (c) 2002 Ethan Winer; Drumline Cymbals (c) 2016 Michael Schorsch. Texto completo em `arte/som/LICENCA-MIT-coro.txt`.
+# Créditos
+
+## Interface
+| O quê | Autoria | Licença |
+|---|---|---|
+| Letra dos títulos (`vigia-titulo.woff2`) | derivada de **Almendra Bold**, de Ana Sanfelippo; só os avanços das letras acentuadas foram corrigidos e o nome foi trocado, como a licença pede | SIL OFL 1.1 (`arte/interface/letras/LICENCA-Almendra.txt`) |
+| Texto corrido: **Vollkorn** 500 e 700 | Friedrich Althausen | SIL OFL 1.1 (`arte/interface/letras/LICENCA-Vollkorn.txt`) |
+| Contorno das letras do logotipo: **Grenze Gotisch** 600, redesenhado em relevo; a fonte não vai no jogo | The Grenze Gotisch Project Authors (Omnibus-Type) | SIL OFL 1.1 (`arte/interface/letras/LICENCA-GrenzeGotisch.txt`) |
+| Molduras, medalhões, itens, símbolos, miniaturas, cenário do título, gravuras da introdução, texturas | feitos para este jogo com Blender e Python (`fontes/interface`), sem material de terceiros | do projeto |
+
+As fontes vieram dos pacotes `@fontsource` do npm.
+# Creditos
+
+## Cenario
+Modelos, composicoes, iluminacao e shaders: feitos para este jogo em Blender 5.0.1 (scripts em `fontes/cenario`). Nenhum modelo de terceiros.
+Fotos usadas so como grao dentro das texturas geradas, todas CC0 1.0:
+| arquivo | origem | licenca |
+|---|---|---|
+| rock023 | ambientCG Rock023, https://ambientcg.com/view?id=Rock023 (via demo do Terrain3D) | CC0 1.0 |
+| rocks07, grass, leaves | cc0textures.com, hoje ambientCG (via godot_hterrain_demo, "Textures are from http://cc0textures.com/home") | CC0 1.0 |
+| wall_brick-red | Poly Haven large_red_bricks, Rob Tuytel, https://polyhaven.com/a/large_red_bricks | CC0 1.0 |
+| floor_walnut | Poly Haven dark_wooden_planks, Amal Kumar, https://polyhaven.com/a/dark_wooden_planks | CC0 1.0 |
+| fabric_velvet | Poly Haven velour_velvet, colormass e Rico Cilliers, https://polyhaven.com/a/velour_velvet | CC0 1.0 |
+
+# Créditos: criaturas
+- Esqueletos (humano, raposa) e clipes de animação: Mesh2Motion (github.com/Mesh2Motion/mesh2motion-app), arte em CC0. Só rigs e animações da base; nenhuma variação de modelo foi usada.
+- Modelos, texturas, golpes próprios, sombreadores e efeitos das criaturas: feitos para o jogo (fontes em `fontes/criaturas/`).
+- Ferramentas: Blender (bpy), NumPy, SciPy, scikit-image.
+
+## Motor
+Godot Engine 4.4.1, licença MIT: https://godotengine.org/license
+
+## Licença MIT das amostras de coro
+Vozes do coro: MuseScore_General (derivado de FluidR3).
+FluidR3 (original version) by Frank Wen Copyright (c) 2000-02
+
+Mono conversion (FluidR3Mono) by Michael Cowgill Copyright (c) 2014-17
+
+Adaptation for MuseScore_General.sf2 by S. Christian Collins Copyright (c) 2018-19
+
+Temple Blocks instrument provided by Ethan Winer Copyright (c) 2002
+
+Drumline Cymbals provided by Michael Schorsch Copyright (c) 2016
+
+MuseScore_General.sf2 is shared under the MIT license as described in COPYING, as was FluidR3Mono and FluidR3 before it.
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
