@@ -30,7 +30,15 @@ canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
 </style>
 </head>
 <body>
-<div id="medida"></div><canvas id="canvas" tabindex="0"></canvas>
+<script>
+// Anota em que ponto o jogo esta. Se o navegador fechar a pagina por falta de memoria, a proxima abertura sabe e pede menos do aparelho.
+{const C='vigia-etapa',le=()=>{try{return JSON.parse(localStorage.getItem(C))||{}}catch(e){return{}}},poe=o=>{try{localStorage.setItem(C,JSON.stringify(o))}catch(e){}};
+const antes=le();window.quedas=antes.aberto?(antes.quedas||0)+1:0;window.caiuEm=antes.aberto?antes.etapa:'';let agora='carregando';
+window.etapa=n=>{agora=n;poe({aberto:1,etapa:n,quedas:window.quedas})};
+const fecha=()=>poe({aberto:0,etapa:agora,quedas:0});addEventListener('pagehide',fecha);addEventListener('pageshow',e=>{if(e.persisted)etapa(agora)});
+document.addEventListener('visibilitychange',()=>document.hidden?fecha():etapa(agora));etapa('carregando');
+window.telaMax=window.quedas?1.25:2}
+</script><div id="medida"></div><canvas id="canvas" tabindex="0"></canvas>
 <script>
 // O jogo fica dentro da area livre do aparelho (sem recorte da camera nem barra do sistema); o fundo cobre o resto.
 {const m=document.getElementById('medida');
@@ -56,7 +64,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <script>
 // O motor vai comprimido (9 MB em vez de 43 MB) e o navegador descompacta ao carregar.
 {
-const TOTAL=9400129+41684416;let lido=0;
+const PACOTES={pc:{t:41685936,v:'8d19df21'},cel:{t:34164496,v:'d85d48d8'}};
+const qual=matchMedia('(pointer:coarse)').matches?'cel':'pc',pacote=PACOTES[qual];window.pacoteTamanho=pacote.t;
+const TOTAL=9400129+pacote.t;let lido=0;
 const trilho=document.getElementById('trilho'),cheio=document.getElementById('cheio'),aviso=document.getElementById('aviso');
 const mostra=()=>{const p=Math.min(1,lido/TOTAL);cheio.style.transform='scaleX('+p+')';trilho.setAttribute('aria-valuenow',Math.floor(p*100));aviso.textContent=p<1?'Carregando '+Math.floor(p*100)+'%':'Acendendo as velas…'};
 // baixa uma parte inteira; se a internet cair ou parar por 20 s, tenta de novo
@@ -68,13 +78,15 @@ const baixa=async nome=>{for(let vez=1;;vez++){let meu=0;const corta=new AbortCo
 const original=window.fetch.bind(window);
 window.fetch=async(url,op)=>{
   const u=String(url&&url.url||url);
-  if(u.endsWith('jogo.wasm')){const p=await baixa('motor.bin?v=a1accce6');
-    return new Response(new Blob(p).stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}})}
-  if(u.endsWith('jogo.pck')){const p=await Promise.all([baixa('jogo1.bin?v=b109245e'),baixa('jogo2.bin?v=b109245e')]);
-    return new Response(new Blob(p.flat()),{headers:{'Content-Type':'application/octet-stream'}})}
+  // cada pedaco sai da memoria assim que e entregue
+  const escoa=p=>new ReadableStream({pull(k){const c=p.shift();if(c)k.enqueue(c);else k.close()}});
+  if(u.endsWith('jogo.wasm'))return new Response(escoa(await baixa('motor.bin?v=a1accce6')).pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}});
+  if(u.endsWith('jogo.pck')){const p=(await Promise.all([1,2].map(i=>baixa(qual+i+'.bin?v='+pacote.v)))).flat();
+    return new Response(escoa(p),{headers:{'Content-Type':'application/octet-stream'}})}
   return original(url,op)};
 }
 </script>
+<script>if(window.quedas){const d=document.createElement('small');d.style.cssText='display:block;opacity:.65;font-size:13px';d.textContent='Da última vez o navegador fechou o jogo ('+window.caiuEm+'). Abrindo no modo leve.';document.getElementById('carga').appendChild(d)}</script>
 <script src="jogo.js"></script>
 <script>
 {
@@ -85,7 +97,7 @@ try{
   if(typeof DecompressionStream==='undefined')throw new Error('sem DecompressionStream');
   const falta=Engine.getMissingFeatures({threads:false});
   if(falta.length)throw new Error(falta.join('; '));
-  new Engine({args:[],canvasResizePolicy:2,executable:'jogo',fileSizes:{'jogo.pck':41684416,'jogo.wasm':43699190},focusCanvas:true,gdextensionLibs:[]})
+  new Engine({args:[],canvasResizePolicy:2,executable:'jogo',fileSizes:{'jogo.pck':window.pacoteTamanho,'jogo.wasm':43699190},focusCanvas:true,gdextensionLibs:[]})
     .startGame().then(()=>{carga.classList.add('sai');setTimeout(()=>carga.remove(),550)},falha);
 }catch(e){falha(e)}
 }
