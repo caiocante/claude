@@ -65,7 +65,7 @@ window.fetch=async(url,op)=>{
 <script>
 {
 const aviso=document.getElementById('aviso'),carga=document.getElementById('carga');
-const falha=e=>{console.error(e);document.getElementById('trilho').remove();aviso.textContent='Não foi possível abrir o jogo neste navegador. Atualize o navegador ou tente em outro aparelho.'};
+const falha=e=>{console.error(e);document.getElementById('trilho').remove();aviso.textContent='Não foi possível abrir o jogo neste navegador. Atualize o navegador ou tente em outro aparelho.';const d=document.createElement('small');d.style.cssText='display:block;margin-top:14px;opacity:.6;font-size:13px';d.textContent='Motivo: '+String(e&&e.message||e).slice(0,160);aviso.appendChild(d)};
 addEventListener('contextmenu',e=>e.preventDefault());
 try{
   if(typeof DecompressionStream==='undefined')throw new Error('sem DecompressionStream');
